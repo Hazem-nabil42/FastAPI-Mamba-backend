@@ -45,6 +45,10 @@ class GenerateRequest(BaseModel):
     slot_name: str = "A"
     patch_enemy_bias: dict[str, float] = {}
 
+@app.get("/")
+def home():
+    return {"message": "Backend Running"}
+
 @app.post("/api/load_model")
 def api_load_model(req: LoadModelRequest):
     try:
